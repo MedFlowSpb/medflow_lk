@@ -1,0 +1,21 @@
+header {
+    display: flex;
+    align-items: center;
+    height: 100px;
+    padding: 0px 50px 0px 50px;
+    background-color: #01284D;
+}
+
+#Med {
+    color: #730000;
+}
+
+#Flow {
+    color: white;
+}
+
+#Med,
+#Flow {
+    font-size: 48px;
+    font-family: 'Inter';
+}

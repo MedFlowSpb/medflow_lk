@@ -1,10 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Button from "./Button"
 import "../css/Login.css"
 import { request } from "./helper";
 
 export default function Login() {
     const [error, setError] = useState("");
+    const [showError, setShowError] = useState(false);
+
+    useEffect(() => {
+        if (error) {
+            setShowError(true);
+            const timer = setTimeout(() => {
+                setShowError(false);
+                setTimeout(() => setError(""), 300);
+            }, 5000);
+
+        }
+    }, [error]);
 
     async function logIn() {
         let user = {
@@ -15,6 +27,7 @@ export default function Login() {
         if (response.status === 200) {
             sessionStorage.setItem("userToken", response);
             setError("");
+            setShowError(false);
         } else {
             setError(response.body.error);
         }
@@ -38,7 +51,7 @@ export default function Login() {
     return (
         <>
             <main>
-                <span className="error">{error}</span>
+                <span className={`error ${showError ? 'show' : 'hide'}`}>{error}</span>
                 <div className="form">
                     <input className="username" placeholder="Имя пользователя"></input>
                     <input type="password" className="password" placeholder="Пароль"></input>

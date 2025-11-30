@@ -6,6 +6,10 @@ header {
     background-color: #01284D;
 }
 
+img {
+    max-block-size: 60px;
+}
+
 #Med {
     color: #730000;
 }

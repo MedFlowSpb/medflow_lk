@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Button from "./Button"
 import "../css/Login.css"
+import { request } from "./helper";
 
 export default function Login() {
     const [error, setError] = useState("");
@@ -10,20 +11,12 @@ export default function Login() {
             "username": document.getElementsByClassName("username")[0].value,
             "password": document.getElementsByClassName("password")[0].value
         };
-        let response = await fetch('http://127.0.0.1:5000/api/auth/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(user)
-        });
-        let body = await response.json();
-
+        let response = await request("/auth/login", user)
         if (response.status === 200) {
-            sessionStorage.setItem("userToken", body);
+            sessionStorage.setItem("userToken", response);
             setError("");
         } else {
-            setError(body.error);
+            setError(response.body.error);
         }
     }
 

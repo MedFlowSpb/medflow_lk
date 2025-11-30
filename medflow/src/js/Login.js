@@ -15,6 +15,7 @@ export default function Login() {
                 setTimeout(() => setError(""), 300);
             }, 5000);
 
+            return () => clearTimeout(timer);
         }
     }, [error]);
 

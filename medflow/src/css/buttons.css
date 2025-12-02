@@ -1,0 +1,27 @@
+.red-button,
+.green-button,
+.blue-button {
+    border: none;
+    height: 600px;
+    width: 400px;
+    font-size: 30px;
+    font-family: "Inter";
+    border-radius: 25px;
+    transition: 0.3s ease;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.4));
+    cursor: pointer;
+}
+
+.red-button:hover,
+.green-button:hover,
+.blue-button:hover {
+    transition: 0.3s ease;
+}
+
+.blue-button:hover {
+    filter: drop-shadow(10px 10px 4px rgba(1, 40, 77, 0.5));
+}
+
+.green-button:hover {
+    filter: drop-shadow(10px 10px 4px rgba(0, 126, 38, 0.5));
+}

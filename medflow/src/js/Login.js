@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Button from "./Button"
 import "../css/Login.css"
 import { request } from "./helper";
@@ -6,6 +7,7 @@ import { request } from "./helper";
 export default function Login() {
     const [error, setError] = useState("");
     const [showError, setShowError] = useState(false);
+    const navigate = useNavigate();
 
     useEffect(() => {
         if (error) {
@@ -26,9 +28,11 @@ export default function Login() {
         };
         let response = await request("/auth/login", user)
         if (response.status === 200) {
-            sessionStorage.setItem("userToken", response);
+            sessionStorage.setItem("userToken", response.body.accessToken);
+            sessionStorage.setItem("userData", JSON.stringify(response.body.employee));
             setError("");
             setShowError(false);
+            navigate("/select-role");
         } else {
             setError(response.body.error);
         }

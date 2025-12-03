@@ -21,12 +21,22 @@ export default function Login() {
         }
     }, [error]);
 
+    useEffect(() => {
+        const token = sessionStorage.getItem("userToken");
+
+        if (token) {
+            navigate("/select-role");
+        }
+    }, [navigate]);
+
     async function logIn() {
         let user = {
             "username": document.getElementsByClassName("username")[0].value,
             "password": document.getElementsByClassName("password")[0].value
         };
+
         let response = await request("/auth/login", user)
+
         if (response.status === 200) {
             sessionStorage.setItem("userToken", response.body.accessToken);
             sessionStorage.setItem("userData", JSON.stringify(response.body.employee));

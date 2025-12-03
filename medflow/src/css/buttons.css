@@ -2,13 +2,27 @@
 .green-button,
 .blue-button {
     border: none;
-    height: 600px;
+    height: 500px;
     width: 400px;
     font-size: 30px;
     font-family: "Inter";
     border-radius: 25px;
     transition: 0.3s ease;
-    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+    cursor: pointer;
+}
+
+.half-red-button,
+.half-green-button,
+.half-blue-button {
+    border: none;
+    height: 250px;
+    width: 400px;
+    font-size: 30px;
+    font-family: "Inter";
+    border-radius: 25px;
+    transition: 0.3s ease;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
     cursor: pointer;
 }
 
@@ -16,12 +30,27 @@
 .green-button:hover,
 .blue-button:hover {
     transition: 0.3s ease;
+    
 }
 
-.blue-button:hover {
-    filter: drop-shadow(10px 10px 4px rgba(1, 40, 77, 0.5));
+.half-red-button:hover,
+.half-green-button:hover,
+.half-blue-button:hover {
+    transition: 0.3s ease;
+    
 }
 
-.green-button:hover {
+.red-button:hover,
+.half-red-button:hover {
+
+}
+
+.green-button:hover,
+.half-green-button:hover {
     filter: drop-shadow(10px 10px 4px rgba(0, 126, 38, 0.5));
+}
+
+.blue-button:hover,
+.half-blue-button:hover {
+    filter: drop-shadow(10px 10px 4px rgba(1, 40, 77, 0.5));
 }

@@ -1,0 +1,38 @@
+.panel {
+    display: flex;
+    max-width: 950px;
+    flex-wrap: wrap;
+    gap: 20px 50px;
+    justify-content: center;
+    align-items: center;
+}
+
+.greeting {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background-color: #007E26;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: 'Inter';
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    max-width: 400px;
+    text-align: center;
+    border: 2px solid #00aa00;
+}
+
+.greeting.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.greeting.hide {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-100px);
+}

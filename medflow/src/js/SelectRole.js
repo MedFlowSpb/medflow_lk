@@ -1,32 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from "./Button";
 import "../css/SelectRole.css";
 import "../css/buttons.css";
 
 export default function SelectRole() {
-  const [roles, setRoles] = useState([]);
+  const navigate = useNavigate();
 
-  useEffect(() => {
+  function getRoles() {
     const storedData = sessionStorage.getItem('userData');
-    if (storedData) {
-      const parsedData = JSON.parse(storedData);
-      setRoles(parsedData.roles || []);
-    }
-  }, []);
+
+    if (storedData) return JSON.parse(storedData).roles;
+    return [];
+  };
+
+  const routesMapping = new Map([["Администратор", "/admin-panel"], ["Врач", "/doctor-panel"], ["Регистратор", "/dispencer-panel"]]);
 
   return (
     <main>
       <div className="select-role">
         <h1>Выберите роль:</h1>
-        {roles.length > 1 ? (
-          <div className="roles">
-            {roles.map((role, index) => (
-              <Button key={index} type="blue-button">{role}</Button>
-            ))}
-          </div>
-        ) : (
-          <p>Роли не найдены</p>
-        )}
+        <div className="roles">
+          {getRoles().map((role, index) => (
+            <Button key={index} type="blue-button" handler={() => navigate(routesMapping.get(role))}>{role}</Button>
+          ))}
+        </div>
       </div>
     </main>
   );

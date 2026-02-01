@@ -1,7 +1,10 @@
 import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import Button from "./Button";
 import "../css/SelectRole.css";
 import "../css/buttons.css";
+
+const routesMapping = new Map([["Администратор", "/admin-panel"], ["Врач", "/doctor-panel"], ["Регистратор", "/dispencer-panel"]]);
 
 export default function SelectRole() {
   const navigate = useNavigate();
@@ -13,7 +16,16 @@ export default function SelectRole() {
     return [];
   };
 
-  const routesMapping = new Map([["Администратор", "/admin-panel"], ["Врач", "/doctor-panel"], ["Регистратор", "/dispencer-panel"]]);
+  const roles = getRoles();
+
+  useEffect(() => {
+    if (roles.length === 1) {
+      const route = routesMapping.get(roles[0]);
+      if (route) {
+        navigate(route);
+      }
+    }
+  }, [roles, navigate]);
 
   return (
     <main>

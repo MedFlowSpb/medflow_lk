@@ -1,0 +1,119 @@
+.red-button,
+.green-button,
+.blue-button {
+    border: none;
+    height: 500px;
+    width: 400px;
+    font-size: 30px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+    cursor: pointer;
+}
+
+.half-red-button,
+.half-green-button,
+.half-blue-button {
+    border: none;
+    height: 250px;
+    width: 400px;
+    font-size: 30px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+    cursor: pointer;
+}
+
+.red-button:hover,
+.green-button:hover,
+.blue-button:hover {
+    transition: 0.3s ease;
+}
+
+.half-red-button:hover,
+.half-green-button:hover,
+.half-blue-button:hover {
+    transition: 0.3s ease;
+}
+
+.red-button:hover,
+.half-red-button:hover {
+
+}
+
+.green-button:hover,
+.half-green-button:hover {
+    filter: drop-shadow(10px 10px 4px rgba(0, 126, 38, 0.5));
+}
+
+.blue-button:hover,
+.half-blue-button:hover {
+    filter: drop-shadow(10px 10px 4px rgba(1, 40, 77, 0.5));
+}
+
+.back {
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    padding: 10px;
+    background-color: #01284D;
+    color: white;
+    text-align: center;
+    transition: background-color 1s ease;
+    cursor: pointer;
+    position: fixed;
+    top: 110px;
+    left: 10px;
+}
+
+.back:hover {
+    background-color: #004484;
+    transition: background-color 0.3s ease;
+}
+
+.exit {
+    width: 102.88px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    padding: 10px;
+    background-color: #500101;
+    color: white;
+    text-align: center;
+    transition: background-color 1s ease;
+    cursor: pointer;
+    position: fixed;
+    top: 170px;
+    left: 10px;
+}
+
+.exit:hover {
+    background-color: #ff2222;
+    transition: background-color 0.3s ease;
+}
+
+.create {
+    border: none;
+    border-radius: 50px;
+    padding: 10px 40px 10px 40px;
+    background-color: #01284D;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    transition: background-color 1s ease;
+    cursor: pointer;
+}
+
+.create:hover {
+    background-color: #004484;
+    transition: background-color 0.3s ease;
+}
+
+.closeBtn {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    font-weight: bold;
+    font-size: 20px;
+}

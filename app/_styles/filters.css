@@ -1,0 +1,85 @@
+.managment {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: 180px;
+    background-color: white;
+    width: 500px;
+    height: auto;
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #C5C5C5;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.searchByRole {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.managment p {
+    font-size: 18px;
+    font-family: 'Inter';
+    margin: 0px 0px 10px 0px;
+}
+
+.result small {
+    color: #666;
+    font-size: 12px;
+}
+
+.resetFilters {
+    max-width: fit-content;
+    border: none;
+    border-radius: 50px;
+    padding: 10px;
+    background-color: #01284D;
+    color: white;
+    text-align: center;
+    transition: background-color 1s ease;
+    cursor: pointer;
+}
+
+.resetFilters:hover {
+    background-color: #004484;
+    transition: background-color 0.3s ease;
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.noResults {
+    min-width: 700px;
+    text-align: center;
+    color: #666
+}
+
+.add {
+    background-color: #007E26;
+    color: white;
+    font-size: 18px;
+    font-family: 'Inter';
+    padding: 10px;
+    width: 500px;
+    border: 2px solid #00aa00;
+    border-radius: 20px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.add:hover {
+    filter: drop-shadow(5px 5px 4px rgba(0, 126, 38, 0.5));
+    transition: 0.3s ease;
+}

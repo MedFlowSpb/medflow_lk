@@ -1,0 +1,87 @@
+.main {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px 0px 30px 0px;
+    height: auto;
+}
+
+.createUserForm {
+    display: none;
+}
+
+.userInfo {
+    display: none;
+}
+
+.userInfo.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background-color: #C5C5C5;
+    width: 500px;
+    padding: 20px 0px 20px 0px;
+    border-radius: 20px;
+    position: fixed;
+    z-index: 1000;
+}
+
+.createUserForm.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background-color: #C5C5C5;
+    width: 500px;
+    padding: 20px 0px 20px 0px;
+    border-radius: 20px;
+    position: fixed;
+    z-index: 1000;
+}
+
+.close {
+    display: flex;
+    justify-content: flex-end;
+    width: 450px;
+}
+
+.name,
+.lastName,
+.patronymic,
+.role,
+.username,
+.password {
+    width: 400px;
+    height: 26px;
+    border: none;
+    border-radius: 50px;
+    padding: 5px;
+    transition: background-color 1s ease;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+    outline: none;
+}
+
+.name:hover,
+.lastName:hover,
+.patronymic:hover,
+.role:hover {
+    background-color: #C5C5C5;
+    transition: background-color 0.3s ease;
+}
+
+.checkboxes {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.checkboxes label {
+    font-family: 'Inter';
+}
+
+.checkboxes input[type="checkbox"] {
+    cursor: pointer;
+}

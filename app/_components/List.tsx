@@ -45,12 +45,21 @@ export default function List({ data, onClickItemHandler }: ListProps) {
   return (
     <div className="list">
       {visibleData.map((listItemData, index) => (
-        <ListItem
+        <ListItem 
           key={`${listItemData.value}-${index}`}
-          data={listItemData}
-          onClickHandler={onClickItemHandler}
+          data={listItemData} 
+          onClickHandler={onClickItemHandler} 
         />
       ))}
+
+      {visibleCount < data.length && (
+        <div 
+          ref={triggerRef} 
+          style={{ height: '20px', margin: '10px 0', textAlign: 'center', color: '#888' }}
+        >
+          Загрузка следующих элементов...
+        </div>
+      )}
     </div>
   );
 }

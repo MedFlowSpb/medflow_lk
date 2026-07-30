@@ -20,7 +20,7 @@ export default function Login() {
     if (token) {
       router.push("/select-role");
     }
-  }, [router]);
+  }, []);
 
   async function logIn() {
     if (!username || !password) {

@@ -15,6 +15,9 @@ const inter = Inter({
 export const metadata = {
   title: "MedFlow",
   description: "Личный кабинет Medflow",
+  icons: {
+    icon: "/favicon.ico"
+  }
 };
 
 interface RootLayoutProps {

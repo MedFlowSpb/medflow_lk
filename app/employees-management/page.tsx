@@ -44,6 +44,9 @@ export default function EmployeesManagement() {
   const [selectedRolesForCreation, setSelectedRolesForCreation] = useState<string[]>([]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [employeeToDelete, setEmployeeToDelete] = useState<string | number | null>(null);
+  const [showEditForm, setShowEditForm] = useState(false);
+  const [employeeToEdit, setEmployeeToEdit] = useState<Employee | null>(null);
+  const [selectedRolesForEdit, setSelectedRolesForEdit] = useState<string[]>([]);
 
 
   async function fetchRoles() {
@@ -172,7 +175,6 @@ export default function EmployeesManagement() {
         setError(response?.body?.error || "Ошибка при удалении сотрудника");
       }
     }
-    // Закрываем окно и сбрасываем ID после операции
     setIsDeleteModalOpen(false);
     setEmployeeToDelete(null);
   }
@@ -194,7 +196,12 @@ export default function EmployeesManagement() {
 
     switch (action) {
       case 'edit':
-        console.log('Редактирование сотрудника:', employee);
+        if (employee) {
+          setEmployeeToEdit(employee);
+          setSelectedRolesForEdit(employee.roles || []);
+          setShowEditForm(true);
+          document.body.style.overflow = 'hidden';
+        }
         break;
       case 'delete':
         if (employee && employee.id) {
@@ -208,6 +215,50 @@ export default function EmployeesManagement() {
         break;
       default:
         break;
+    }
+  }
+
+  function handleCloseEditForm() {
+    setShowEditForm(false);
+    setEmployeeToEdit(null);
+    setSelectedRolesForEdit([]);
+    document.body.style.overflow = 'auto';
+  }
+
+  function handleEditRoleSelection(roleName: string, isChecked: boolean) {
+    if (isChecked) {
+      setSelectedRolesForEdit(prev => [...prev, roleName]);
+    } else {
+      setSelectedRolesForEdit(prev => prev.filter(r => r !== roleName));
+    }
+  }
+
+  async function updateEmployeeRoles() {
+    if (!employeeToEdit) return;
+
+    if (selectedRolesForEdit.length === 0) {
+      setErrorKey(prev => prev + 1);
+      setError("Сотрудник должен иметь хотя бы одну роль");
+      return;
+    }
+
+    const token = sessionStorage.getItem("userToken");
+    if (token) {
+      const response = await request(
+        "PUT",
+        `/employee/${employeeToEdit.id}/roles`,
+        token,
+        { roles: selectedRolesForEdit }
+      );
+
+      if (response && response.status === 200) {
+        handleCloseEditForm();
+        fetchEmployees();
+        setError("");
+      } else {
+        setErrorKey(prev => prev + 1);
+        setError(response?.body?.error || "Ошибка при изменении ролей");
+      }
     }
   }
 
@@ -261,6 +312,43 @@ export default function EmployeesManagement() {
             </div>
           </>
         )}
+
+        {showEditForm && employeeToEdit && (
+          <>
+            <div className="overlay active" onClick={handleCloseEditForm}></div>
+            <div className={`${styles.createUserForm} ${styles.active}`}>
+              <div className={styles.close}>
+                <Button type="closeBtn" handler={handleCloseEditForm}>&#10007;</Button>
+              </div>
+
+              <h3>Редактирование ролей</h3>
+              <p style={{ margin: '10px 0 20px 0', color: '#555' }}>
+                Сотрудник: <strong>{`${employeeToEdit.lastName} ${employeeToEdit.firstName}`}</strong>
+              </p>
+
+              <div className={styles.checkboxes}>
+                <div>
+                  {rolesList.map((role) => (
+                    <div key={role.id}>
+                      <input
+                        type="checkbox"
+                        name={role.name}
+                        checked={selectedRolesForEdit.includes(role.name)}
+                        onChange={(e) => handleEditRoleSelection(role.name, e.target.checked)}
+                      />
+                      <label style={{ marginLeft: '8px' }}>{role.name}</label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ marginTop: '20px' }}>
+                <Button type="create" caption="Сохранить" handler={updateEmployeeRoles} />
+              </div>
+            </div>
+          </>
+        )}
+
         <div className="managment">
           <div className="filters">
             <div className={styles.searchByLastname}>

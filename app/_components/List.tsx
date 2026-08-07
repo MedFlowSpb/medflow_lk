@@ -10,8 +10,12 @@ interface ListProps {
   onMenuAction?: (action: string, item: ListItemData, index: number) => void;
 }
 
-const menuItems = [
+const employeeMenuItems = [
   { id: 'edit', label: 'Редактировать роли' },
+  { id: 'delete', label: 'Удалить' }
+];
+
+const officeMenuItems = [
   { id: 'delete', label: 'Удалить' }
 ];
 
@@ -24,6 +28,7 @@ export default function List({ data, onClickItemHandler, onMenuAction }: ListPro
   const [selectedItem, setSelectedItem] = useState<ListItemData | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number>(-1);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [currentMenuItems, setCurrentMenuItems] = useState(employeeMenuItems);
 
   useEffect(() => {
     setVisibleCount(ITEMS_PER_PAGE);
@@ -64,6 +69,13 @@ export default function List({ data, onClickItemHandler, onMenuAction }: ListPro
     const rect = currentTarget.getBoundingClientRect();
     const clickX = event.clientX;
     const clickY = event.clientY;
+
+    if (item.details) {
+      setCurrentMenuItems(employeeMenuItems);
+    } else {
+      setCurrentMenuItems(officeMenuItems);
+    }
+
     const MENU_WIDTH = 180;
     const MENU_HEIGHT = 80;
 
@@ -124,7 +136,7 @@ export default function List({ data, onClickItemHandler, onMenuAction }: ListPro
         position={menuPosition}
         onClose={handleMenuClose}
         onAction={handleMenuAction}
-        items={menuItems}
+        items={currentMenuItems}
       />
     </div>
   );

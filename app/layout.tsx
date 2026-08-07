@@ -2,10 +2,10 @@ import { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import Header from "./_components/Header";
 import "./_styles/global.css";
-import "./_styles/buttons.css";
-import "./_styles/list.css";
-import "./_styles/filters.css";
-import "./_styles/overlay.css";
+import "./_styles/Buttons.css";
+import "./_styles/List.css";
+import "./_styles/Filters.css";
+import "./_styles/Overlay.css";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],

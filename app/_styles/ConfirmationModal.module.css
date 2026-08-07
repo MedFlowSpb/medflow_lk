@@ -1,0 +1,86 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 1100;
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 100%;
+  max-width: 400px;
+  background-color: #c5c5c5;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 1101;
+  animation: modalAppear 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.title {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: black;
+}
+
+.message {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  color: black;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancelBtn, .confirmBtn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s ease;
+  font-family: 'Inter';
+}
+
+.cancelBtn {
+  background-color: #01284D;
+  color: white;
+}
+
+.cancelBtn:hover {
+  background-color: #004484;
+}
+
+.confirmBtn {
+  background-color: #500101;
+  color: white;
+}
+
+.confirmBtn:hover {
+  background-color: #ff2222;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalAppear {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

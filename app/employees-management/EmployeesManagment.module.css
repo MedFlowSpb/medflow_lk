@@ -10,23 +10,6 @@
     display: none;
 }
 
-.userInfo {
-    display: none;
-}
-
-.userInfo.active {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    background-color: #C5C5C5;
-    width: 500px;
-    padding: 20px 0px 20px 0px;
-    border-radius: 20px;
-    position: fixed;
-    z-index: 1000;
-}
-
 .createUserForm.active {
     display: flex;
     flex-direction: column;
@@ -37,7 +20,7 @@
     padding: 20px 0px 20px 0px;
     border-radius: 20px;
     position: fixed;
-    z-index: 1000;
+    z-index: 1101;
 }
 
 .close {

@@ -3,9 +3,9 @@ import { ReactNode, MouseEvent } from 'react';
 interface ButtonProps {
   type: string;
   handler: (event: MouseEvent<HTMLButtonElement>) => void;
-  caption?: string;     // Необязательное поле текста кнопки
-  id?: string;          // Необязательный ID элемента
-  children?: ReactNode; // Необязательные вложенные JSX-элементы
+  caption?: string;
+  id?: string;
+  children?: ReactNode;
 }
 
 export default function Button({ caption, type, id, handler, children }: ButtonProps) {

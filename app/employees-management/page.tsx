@@ -7,6 +7,8 @@ import styles from "./EmployeesManagment.module.css";
 import Button from '../_components/Button';
 import List from '../_components/List';
 import Error from '../_components/Error';
+import { ListItemData } from '../_components/ListItem';
+import ConfirmationModal from '../_components/ConfirmationModal';
 
 interface Role {
   id: string | number;
@@ -23,20 +25,15 @@ interface Employee {
 
 export default function EmployeesManagement() {
   const router = useRouter();
-
   const [allEmployees, setAllEmployees] = useState<Employee[]>([]);
   const [filteredEmployees, setFilteredEmployees] = useState<Employee[]>([]);
   const [rolesList, setRolesList] = useState<Role[]>([]);
-
   const [showForm, setShowForm] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
-
   const [lastNameFilter, setLastNameFilter] = useState("");
   const [selectedRolesForFilter, setSelectedRolesForFilter] = useState<string[]>([]);
-
   const [error, setError] = useState("");
   const [errorKey, setErrorKey] = useState(0);
-
   const [formValues, setFormValues] = useState({
     username: "",
     password: "",
@@ -45,6 +42,9 @@ export default function EmployeesManagement() {
     patronymic: ""
   });
   const [selectedRolesForCreation, setSelectedRolesForCreation] = useState<string[]>([]);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [employeeToDelete, setEmployeeToDelete] = useState<string | number | null>(null);
+
 
   async function fetchRoles() {
     const token = sessionStorage.getItem("userToken");
@@ -157,6 +157,26 @@ export default function EmployeesManagement() {
     }
   }
 
+  async function confirmDeleteEmployee() {
+    if (!employeeToDelete) return;
+
+    const token = sessionStorage.getItem("userToken");
+    if (token) {
+      const response = await request("DELETE", `/employee/${employeeToDelete}`, token);
+
+      if (response && response.status === 200) {
+        fetchEmployees();
+        setError("");
+      } else {
+        setErrorKey(prev => prev + 1);
+        setError(response?.body?.error || "Ошибка при удалении сотрудника");
+      }
+    }
+    // Закрываем окно и сбрасываем ID после операции
+    setIsDeleteModalOpen(false);
+    setEmployeeToDelete(null);
+  }
+
   function resetFilters() {
     setLastNameFilter("");
     setSelectedRolesForFilter([]);
@@ -169,6 +189,28 @@ export default function EmployeesManagement() {
     }));
   }
 
+  function handleMenuAction(action: string, item: ListItemData, index: number) {
+    const employee = filteredEmployees[index];
+
+    switch (action) {
+      case 'edit':
+        console.log('Редактирование сотрудника:', employee);
+        break;
+      case 'delete':
+        if (employee && employee.id) {
+          setEmployeeToDelete(employee.id);
+          setIsDeleteModalOpen(true);
+        }
+        break;
+      case 'info':
+        setShowInfo(true);
+        document.body.style.overflow = 'hidden';
+        break;
+      default:
+        break;
+    }
+  }
+
   return (
     <>
       {error && <Error key={errorKey} message={error} />}
@@ -176,10 +218,11 @@ export default function EmployeesManagement() {
 
       <main className={styles.main}>
         {filteredEmployees.length > 0 ? (
-          <List data={transformEmployeeList(filteredEmployees)} onClickItemHandler={() => {
-            setShowInfo(true);
-            document.body.style.overflow = 'hidden';
-          }} />
+          <List
+            data={transformEmployeeList(filteredEmployees)}
+            onClickItemHandler={() => { }}
+            onMenuAction={handleMenuAction}
+          />
         ) : (
           <div className={styles.noResults}>
             <p>Нет сотрудников, соответствующих выбранным фильтрам</p>
@@ -218,18 +261,6 @@ export default function EmployeesManagement() {
             </div>
           </>
         )}
-
-        {showInfo && (
-          <>
-            <div className={`overlay active`} onClick={handleCloseInfo}></div>
-            <div className={`${styles.userInfo} ${styles.active}`}>
-              <div className={styles.close}>
-                <Button type="closeBtn" handler={handleCloseInfo}>&#10007;</Button>
-              </div>
-            </div>
-          </>
-        )}
-
         <div className="managment">
           <div className="filters">
             <div className={styles.searchByLastname}>
@@ -264,6 +295,18 @@ export default function EmployeesManagement() {
           </div>
         </div>
       </main>
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        title="Подтверждение удаления"
+        message="Вы уверены, что хотите удалить этого сотрудника? Его учетная запись и привязанные роли будут полностью стёрты. Данное действие невозможно отменить."
+        confirmCaption="Удалить сотрудника"
+        cancelCaption="Отменить"
+        onConfirm={confirmDeleteEmployee}
+        onCancel={() => {
+          setIsDeleteModalOpen(false);
+          setEmployeeToDelete(null);
+        }}
+      />
     </>
   );
 }

@@ -33,9 +33,9 @@ export default function Administrator() {
 
   return (
     <main>
-      <div className="buttons">
+      <div className={styles.buttons}>
         <Button 
-          type="back" 
+          type="back"
           caption="← Назад" 
           handler={() => router.push("/select-role")} 
         />

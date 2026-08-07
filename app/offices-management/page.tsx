@@ -7,6 +7,8 @@ import styles from "./OfficesManagment.module.css";
 import Button from "../_components/Button";
 import List from "../_components/List";
 import Error from "../_components/Error";
+import ConfirmationModal from "../_components/ConfirmationModal";
+import { ListItemData } from "../_components/ListItem";
 
 interface Office {
   id: string | number;
@@ -15,17 +17,15 @@ interface Office {
 
 export default function OfficesManagement() {
   const router = useRouter();
-
   const [error, setError] = useState("");
   const [errorKey, setErrorKey] = useState(0);
-
   const [allOffices, setAllOffices] = useState<Office[]>([]);
   const [filteredOffices, setFilteredOffices] = useState<Office[]>([]);
-
   const [officeNumberFilter, setOfficeNumberFilter] = useState("");
   const [showForm, setShowForm] = useState(false);
-
   const [newOfficeNumber, setNewOfficeNumber] = useState("");
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [officeToDelete, setOfficeToDelete] = useState<string | number | null>(null);
 
   async function fetchOffices() {
     const token = sessionStorage.getItem("userToken");
@@ -100,14 +100,38 @@ export default function OfficesManagement() {
     }
   }
 
+  async function confirmDeleteOffice() {
+    if (!officeToDelete) return;
+
+    const token = sessionStorage.getItem("userToken");
+    if (token) {
+      const response = await request("DELETE", `/office/${officeToDelete}`, token);
+
+      if (response && response.status === 200) {
+        fetchOffices();
+        setError("");
+      } else {
+        setErrorKey(prev => prev + 1);
+        setError(response?.body?.error || "Ошибка при удалении кабинета");
+      }
+    }
+    setIsDeleteModalOpen(false);
+    setOfficeToDelete(null);
+  }
+
   function transformOfficesList(sourceData: Office[]) {
     return sourceData.map((office) => ({
       value: `${office.number}`
     }));
   }
 
-  function handleOfficeClick() {
-    // В будущем здесь будет обработчик клика по кабинету
+  function handleMenuAction(action: string, item: ListItemData, index: number) {
+    const office = filteredOffices[index];
+
+    if (action === 'delete' && office && office.id) {
+      setOfficeToDelete(office.id);
+      setIsDeleteModalOpen(true);
+    }
   }
 
   return (
@@ -117,7 +141,11 @@ export default function OfficesManagement() {
 
       <main className={styles.main}>
         {filteredOffices.length > 0 ? (
-          <List data={transformOfficesList(filteredOffices)} onClickItemHandler={handleOfficeClick} />
+          <List
+            data={transformOfficesList(filteredOffices)}
+            onClickItemHandler={() => { }}
+            onMenuAction={handleMenuAction}
+          />
         ) : (
           <div className="noResults">
             <p>Нет кабинетов, соответствующих поиску</p>
@@ -141,7 +169,6 @@ export default function OfficesManagement() {
             </div>
           </>
         )}
-
         <div className="managment">
           <div className="filters">
             <div className={styles.searchByOfficeNumber}>
@@ -165,6 +192,18 @@ export default function OfficesManagement() {
           </div>
         </div>
       </main>
+      <ConfirmationModal
+        isOpen={isDeleteModalOpen}
+        title="Удаление кабинета"
+        message="Вы уверены, что хотите удалить этот медицинский кабинет? Все связанные с ним расписания могут стать недоступными. Действие невозможно отменить."
+        confirmCaption="Удалить"
+        cancelCaption="Отмена"
+        onConfirm={confirmDeleteOffice}
+        onCancel={() => {
+          setIsDeleteModalOpen(false);
+          setOfficeToDelete(null);
+        }}
+      />
     </>
   );
 }

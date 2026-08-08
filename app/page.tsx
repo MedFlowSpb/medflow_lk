@@ -15,13 +15,6 @@ export default function Login() {
   const [error, setError] = useState("");
   const [errorKey, setErrorKey] = useState(0);
 
-  useEffect(() => {
-    const token = sessionStorage.getItem("userToken");
-    if (token) {
-      router.push("/select-role");
-    }
-  }, []);
-
   async function logIn() {
     if (!username || !password) {
       setErrorKey(prev => prev + 1);

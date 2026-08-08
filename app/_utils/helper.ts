@@ -29,17 +29,6 @@ export async function request(
     });
   }
 
-  if (response.status === 401) {
-    if (typeof window !== "undefined") {
-      sessionStorage.clear();
-      window.location.href = "/";
-    }
-    return {
-      status: 401,
-      body: { error: "Сессия истекла. Пожалуйста, авторизуйтесь заново." }
-    };
-  }
-
   return {
     "status": response.status,
     "body": await response.json()
